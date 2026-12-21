@@ -199,8 +199,8 @@ def ModdedDataTable(
         items.append(item)
 
     headers = [{
-        "text": name,
-        "value": name,
+        "title": name,
+        "key": name,
         "sortable": False
     } for name in columns]
     column_actions_callbacks = [k.on_click for k in column_actions]
@@ -288,8 +288,8 @@ def TargetsDataTable(
         items.append(item)
 
     headers = [{
-        "text": name,
-        "value": name,
+        "title": name,
+        "key": name,
         "sortable": False
     } for name in columns]
     column_actions_callbacks = [k.on_click for k in column_actions]

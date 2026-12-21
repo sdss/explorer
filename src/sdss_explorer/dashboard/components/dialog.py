@@ -4,6 +4,8 @@ import solara as sl
 from typing import Union, List, Callable, Optional
 from solara.alias import rv as v
 
+from .theme import use_dark
+
 
 @sl.component
 def Dialog(
@@ -63,6 +65,8 @@ def Dialog(
             on_v_model=on_v_model,
             persistent=persistent,
             max_width=max_width,
+            # Vuetify 3 dialogs inherit the theme of where they are declared (e.g. the dark app bar)
+            theme="dark" if use_dark() else "light",
     ):
         with sl.v.Card():
             sl.v.CardTitle(children=[title])
@@ -79,7 +83,7 @@ def Dialog(
                         label=cancel,
                         on_click=perform_cancel,
                         text=True,
-                        classes=["grey--text", "text--darken-2"],
+                        classes=["text-grey-darken-2"],
                     )
                 else:
                     # the user may have passed in on_click already
@@ -95,7 +99,6 @@ def Dialog(
                     sl.Button(
                         label=ok,
                         on_click=perform_ok,
-                        dark=True,
                         color="primary",
                         disabled=not ok_reactive.value,
                         elevation=0,

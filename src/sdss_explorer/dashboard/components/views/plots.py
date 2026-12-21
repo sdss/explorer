@@ -21,6 +21,7 @@ from reacton.ipyvuetify import ValueElement
 
 from ...dataclass import Alert, GridState, PlotState, SubsetState, VCData, use_subset
 from .dataframe import ModdedDataTable, TargetsDataTable, format_targets
+from ..theme import use_dark
 from .figurebokeh import FigureBokeh
 from .plot_actions import (
     aggregate_data,
@@ -66,16 +67,16 @@ def show_plot(plottype, plotstate: PlotState):
 
     """
     # NOTE: force set to grey darken-3 colour for visibility of card against grey darken-4 background
-    dark = sl.lab.use_dark_effective()
+    dark = use_dark()
     with rv.Card(
-        class_="grey darken-3" if dark else "grey lighten-3",
+        class_="bg-grey-darken-3" if dark else "bg-grey-lighten-3",
         style_="width: 100%; height: 100%;",
     ) as main:
         df = SubsetState.subsets.value[plotstate.subset.value].df
 
         if df is not None:
             with rv.CardText():
-                with sl.Column(classes=["grey darken-3" if dark else "grey lighten-3"]):
+                with sl.Column(classes=["bg-grey-darken-3" if dark else "bg-grey-lighten-3"]):
                     if plottype == "histogram":
                         HistogramPlot(plotstate)
                     elif plottype == "heatmap":

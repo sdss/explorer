@@ -3,18 +3,17 @@
     v-model="value"
     :label="label"
     :items="values"
-    :small-chips="multiple"
     :multiple="multiple"
-    :deletable-chips="multiple"
+    :closable-chips="multiple"
     :auto-select-first="multiple"
     chips
-    validate-on-blur
+    validate-on="blur"
     hide-selected
     style="width: 100%"
-    filled
+    variant="filled"
     return-object
-    :search-input.sync="searchInput"
-    @change="searchInput=''"
+    v-model:search="searchInput"
+    @update:model-value="searchInput=''"
   />
 </template>
 <script>

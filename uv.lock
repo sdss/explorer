@@ -907,26 +907,26 @@ wheels = [
 
 [[package]]
 name = "ipyvue"
-version = "1.14.1"
+version = "3.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ipywidgets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/7c/bc5e6c6d9b1e9daa659128a8d6632f36d327e11258441a48ffe69bf7429d/ipyvue-1.14.1.tar.gz", hash = "sha256:afbf2e3057117b824b3f7340f1dd0137636a08eda399b0ac2b4cbcbba58ebc34", size = 2229357, upload-time = "2026-12-11T14:18:03.14Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/12/d77173e6078690e525439ea0c0cfb015cd964825510ab792a23b838abf10/ipyvue-3.2.2.tar.gz", hash = "sha256:b796135031bcdb4e7cac2ccbd9a771ac2b0b070c9a1b5eb67ce03015ea1147ff", size = 1220178, upload-time = "2026-12-11T16:19:21.191Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/22/4cb253167e9dc0a3f9684504d1bf69eed6a52acf53a61d52e1b6c4d41148/ipyvue-1.14.1-py2.py3-none-any.whl", hash = "sha256:d1e670bcb8cdf4d8d71d7e3062ff01b8765cc651f5a5621e5a5f11a667c10d53", size = 3391623, upload-time = "2026-12-11T14:18:01.484Z" },
+    { url = "https://files.pythonhosted.org/packages/38/6f/b1ee8a688df7f1871cfc26ff8b50e25aa04c7e8d1ce3dad2f717606c7a05/ipyvue-3.2.2-py3-none-any.whl", hash = "sha256:a3427f7c1076a41b2e350ceeb0da52de9deb81fda2c01a1361d9f203ef029072", size = 1161482, upload-time = "2026-12-11T16:19:19.307Z" },
 ]
 
 [[package]]
 name = "ipyvuetify"
-version = "1.12.0"
+version = "3.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ipyvue" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/c2/71a3aa1f46ab7beeb2a41afeb3de2cf64d6e569f9717d326f7c575a6c238/ipyvuetify-1.12.0.tar.gz", hash = "sha256:c965b7874b5c36954b96b22a971fa00d7c90d0d9a4ecd3c9e34dd5ded18029b0", size = 6206024, upload-time = "2026-10-06T08:20:56.396Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/36/955b9e692b989e231e03865588e0e7508e72bd49c25bb6561fc67663718d/ipyvuetify-3.1.1.tar.gz", hash = "sha256:53f443a11b6ff21154c79e56863aa6d56f6f4fb45e2a4efb99faf2dd4cbbd19b", size = 7826259, upload-time = "2026-11-10T21:48:29.898Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/e6/cb6628c81d9dd1bcd94f5811a36a2482c92b8f6e0c865dae8b2e7ebc24f2/ipyvuetify-1.12.0-py2.py3-none-any.whl", hash = "sha256:3209511ea0997288aa5c6935ca9a392e37359f3bacaa27ec50350426447e4996", size = 6325655, upload-time = "2026-10-06T08:20:54.091Z" },
+    { url = "https://files.pythonhosted.org/packages/af/32/04cbd79bf459ac405c7f50c537831e6524b72c071e0df7a4614bb63c8756/ipyvuetify-3.1.1-py2.py3-none-any.whl", hash = "sha256:baec86a2a2021a20c398e6c5da76ffc4c2afbcc3c24a1e55fd97c89e4c74850f", size = 7889535, upload-time = "2026-11-10T21:48:28.156Z" },
 ]
 
 [[package]]
@@ -2627,7 +2627,7 @@ requires-dist = [
     { name = "griffe-pydantic", marker = "extra == 'docs'" },
     { name = "gunicorn", specifier = ">=20.1.0" },
     { name = "httpx2", marker = "extra == 'dev'" },
-    { name = "ipyvuetify", specifier = ">=1.11.3,<3" },
+    { name = "ipyvuetify", specifier = ">=3.1" },
     { name = "jupyter-bokeh", specifier = ">=4.0.5" },
     { name = "mkdocs", marker = "extra == 'docs'" },
     { name = "mkdocs-gen-files", marker = "extra == 'docs'" },

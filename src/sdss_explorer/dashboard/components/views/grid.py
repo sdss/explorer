@@ -338,50 +338,47 @@ def ObjectGrid():
             ):
                 with sl.Column():
                     with Menu(activator=btn2):
-                        with rv.List(dense=True, ):
+                        with rv.List(density="compact"):
                             with rv.ListItem():
-                                with rv.ListItemContent():
+                                with sl.Tooltip(
+                                        "Import a previously exported layout."
+                                ):
+                                    sl.Button(
+                                        "Import",
+                                        outlined=False,
+                                        disabled=True,
+                                        on_click=lambda *_: set_impmenu(
+                                            True),
+                                        icon_name="mdi-application-import",
+                                    )
+                            with rv.ListItem():
+                                with sl.FileDownload(
+                                        export_applayout,
+                                        f"zoraLayout-{datetime.now().strftime('%Y-%m-%d_%H:%M')}-{State.uuid}.json",
+                                ):
                                     with sl.Tooltip(
-                                            "Import a previously exported layout."
+                                            "Export the current layout to a file."
                                     ):
                                         sl.Button(
-                                            "Import",
+                                            "Export",
                                             outlined=False,
                                             disabled=True,
-                                            on_click=lambda *_: set_impmenu(
-                                                True),
-                                            icon_name="mdi-application-import",
+                                            icon_name=
+                                            "mdi-application-export",
+                                            style={"width": "100%"},
                                         )
                             with rv.ListItem():
-                                with rv.ListItemContent():
-                                    with sl.FileDownload(
-                                            export_applayout,
-                                            f"zoraLayout-{datetime.now().strftime('%Y-%m-%d_%H:%M')}-{State.uuid}.json",
-                                    ):
-                                        with sl.Tooltip(
-                                                "Export the current layout to a file."
-                                        ):
-                                            sl.Button(
-                                                "Export",
-                                                outlined=False,
-                                                disabled=True,
-                                                icon_name=
-                                                "mdi-application-export",
-                                                style={"width": "100%"},
-                                            )
-                            with rv.ListItem():
-                                with rv.ListItemContent():
-                                    with sl.Tooltip(
-                                            "Reset and delete all open views."
-                                    ):
-                                        sl.Button(
-                                            "Reset",
-                                            color="yellow",
-                                            icon_name="mdi-refresh",
-                                            classes=["black--text"],
-                                            on_click=lambda *_: set_areyousure(
-                                                True),
-                                        )
+                                with sl.Tooltip(
+                                        "Reset and delete all open views."
+                                ):
+                                    sl.Button(
+                                        "Reset",
+                                        color="yellow",
+                                        icon_name="mdi-refresh",
+                                        classes=["text-black"],
+                                        on_click=lambda *_: set_areyousure(
+                                            True),
+                                    )
         GridDraggableToolbar(
             items=GridState.objects.value,
             # Vue toolbar cog writes an item id here; Python reacts by opening settings.

@@ -346,25 +346,24 @@ def DownloadMenu(key: str) -> ValueElement:
         href=
         f"{urljoin(settings.download_url, response.get('filepath', 'foobar'))}"
         if response["status"] == "complete" else None,
-        target="_blank",
+        attributes={"target": "_blank"},
         on_click=click_handler,
     )
 
     tooltipped = rv.Tooltip(
-        bottom=True,
+        location="bottom",
         disabled=True if response["status"] == "complete" else False,
         v_slots=[{
             "name": "activator",
             "variable": "tooltip",
             "children": [button]
         }],
-        color=None,  # pyright: ignore[]
         children=["Download subset"],
     )
 
     def set_v_on():
         widget = sl.get_widget(button)
-        widget.v_on = "tooltip.on"  # pyright: ignore
+        widget.v_bind = "tooltip.props"  # pyright: ignore
 
     sl.use_effect(set_v_on, button)
 

@@ -17,7 +17,7 @@ def Sidebar():
         if df is not None:
             SubsetMenu()
             rv.Divider()
-            with rv.ExpansionPanels(accordion=True, multiple=True):
+            with rv.ExpansionPanels(variant="accordion", multiple=True):
                 VirtualColumnsPanel()
                 ColumnGlossary()
         else:

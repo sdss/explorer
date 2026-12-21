@@ -8,6 +8,8 @@ from bokeh.plotting import figure
 from bokeh.themes import Theme
 from jupyter_bokeh import BokehModel
 
+from ..theme import use_dark
+
 
 class SafeBokehModel(BokehModel):
     """BokehModel with the upstream teardown faults patched out.
@@ -71,7 +73,7 @@ def FigureBokeh(
         dependencies (list[str] | None): dependencies to trigger data updates on.
     """
     loaded = sl.use_reactive(False)
-    dark = sl.lab.use_dark_effective()
+    dark = use_dark()
     BokehLoaded(loaded=loaded.value, on_loaded=loaded.set)
     fig_element = SafeBokehModel.element(model=fig)
 

@@ -54,7 +54,7 @@ def SubsetMenu() -> ValueElement:
                         block=True,
                     )
         with rv.ExpansionPanels(flat=True,
-                                popout=True,
+                                variant="popout",
                                 v_model=model,
                                 on_v_model=set_model):
             for key in SubsetState.subsets.value.keys():
@@ -137,12 +137,12 @@ def SubsetCard(key: str) -> ValueElement:
     progress = filtered_length / denom * 100
 
     with rv.ExpansionPanel(v_model=open, on_v_model=set_open) as main:
-        with rv.ExpansionPanelHeader():
-            with sl.Row(gap="0px"):
+        with rv.ExpansionPanelTitle():
+            with sl.Row(gap="0px", style={"width": "100%"}):
                 rv.Col(cols="4", children=[name])
                 rv.Col(
                     cols="8",
-                    class_="text--secondary",
+                    class_="text-medium-emphasis",
                     children=[
                         rv.Icon(
                             children=["mdi-filter"],
@@ -152,7 +152,7 @@ def SubsetCard(key: str) -> ValueElement:
                     ],
                 )
 
-        with rv.ExpansionPanelContent():
+        with rv.ExpansionPanelText():
             # filter bar
             with sl.Column(gap="12px"):
                 sl.ProgressLinear(value=progress, color="blue")

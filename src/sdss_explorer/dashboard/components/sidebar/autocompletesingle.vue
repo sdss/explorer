@@ -4,12 +4,12 @@
     :label="label"
     :items="values"
     :disabled="disabled"
-    validate-on-blur
+    validate-on="blur"
     hide-selected
     style="width: 100%"
-    filled
+    variant="filled"
     @blur="handleBlur"
-    @change="handleInput"
+    @update:model-value="handleInput"
     return-object
   />
 </template>

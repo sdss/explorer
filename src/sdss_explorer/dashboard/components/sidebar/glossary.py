@@ -11,7 +11,6 @@ from ...dataclass import State
 from ...util import filter_regex
 from ..dialog import Dialog
 from ..textfield import InputTextExposed
-from solara.lab import Tabs, Tab
 
 # read help info
 # TODO: consider moving to State? idk
@@ -89,10 +88,14 @@ def HelpBlurb():
                 on_cancel=lambda: Help.close(),
         ):
             with rv.Card(flat=True, style_="width: 100%; height: 100%"):
-                with Tabs(value=Help.tab.value, on_value=Help.tab.set):
-                    for label, (icon, text) in sorted(help_text.items()):
-                        with Tab(label=label, icon_name=icon):
-                            sl.Markdown(text, md_parser=help_md_parser)
+                # tabs and window are siblings: solara.lab.Tabs nests the window inside
+                # the tab bar under Vuetify 3, which squeezes the content into the bar
+                with rv.Tabs(v_model=Help.tab.value, on_v_model=Help.tab.set, show_arrows=True):
+                    for i, (label, (icon, _)) in enumerate(sorted(help_text.items())):
+                        rv.Tab(value=i, children=[rv.Icon(start=True, children=[icon.strip()]), label])
+                with rv.Window(v_model=Help.tab.value, on_v_model=Help.tab.set):
+                    for i, (_, (_, text)) in enumerate(sorted(help_text.items())):
+                        rv.WindowItem(value=i, children=[sl.Markdown(text, md_parser=help_md_parser)])
 
     return main
 
@@ -123,8 +126,8 @@ def ColumnGlossary():
     result = sl.lab.use_task(update_columns, dependencies=[query])
 
     with rv.ExpansionPanel() as main:
-        rv.ExpansionPanelHeader(children=["Column Glossary"])
-        with rv.ExpansionPanelContent():
+        rv.ExpansionPanelTitle(children=["Column Glossary"])
+        with rv.ExpansionPanelText():
             with sl.Div():
                 if dm is None:
                     sl.Error("Error in datamodel load.")

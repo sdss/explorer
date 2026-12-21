@@ -53,15 +53,14 @@ def AlertSystem():
             on_v_model=Alert.open.set,
             color=Alert.color.value,
             multi_line=True,
-            top=True,
+            location="top",
             timeout=3000.0,
     ) as main:
         rv.Alert(
             class_="d-flex justify-center ma-2",
-            value=True,
-            type=Alert.color.value,
+            type=Alert.color.value or None,
             # prominent=True,
-            dense=True,
+            density="compact",
             children=[Alert.message.value],
         )
         if Alert.closeable.value:

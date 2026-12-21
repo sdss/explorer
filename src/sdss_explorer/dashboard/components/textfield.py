@@ -89,9 +89,9 @@ def InputTextExposed(
         persistent_hint=False,
         placeholder=placeholder,
         loading=loading,
-        validate_on_blur=True,
+        validate_on="blur",
         messages=messages,
-        outlined=True,  # zora-like styling
+        variant="outlined",  # zora-like styling
         class_=classes_flat,
         style_=style_flat,
         **kwargs,

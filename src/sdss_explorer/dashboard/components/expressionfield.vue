@@ -6,17 +6,17 @@
     label="Enter an expression"
     placeholder="teff < 15e3 & (mg_h > -1 | fe_h < -2)"
     clearable
-    validate-on-blur
-    outlined 
+    validate-on="blur"
+    variant="outlined"
     @keyup.enter="onEnter"
     @blur="onEnter"
     @click:clear="onClear"
   >
-    <template v-slot:append-outer>
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on }">
+    <template v-slot:append>
+      <v-tooltip location="bottom">
+        <template v-slot:activator="{ props }">
           <v-icon 
-            v-on="on"
+            v-bind="props"
             @mouseenter="hovered = true"
             @mouseleave="hovered = false"
             :class="hovered ? 'hovered' : ''"

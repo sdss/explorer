@@ -281,16 +281,16 @@ def TargetingFiltersPanel(key: str, invert) -> ValueElement:
                              dependencies=[df, mapper, carton, invert.value])
 
     with rv.ExpansionPanel() as main:
-        rv.ExpansionPanelHeader(children=[
+        rv.ExpansionPanelTitle(children=[
             rv.Col(
-                cols=1,
+                class_="pa-0",
                 children=[
                     "Targeting Filters",
                     sl.ProgressLinear(result.pending),
                 ],
             )
         ])
-        with rv.ExpansionPanelContent():
+        with rv.ExpansionPanelText():
             if State.mapping.value is None:
                 sl.Warning(
                     dense=True,
@@ -343,16 +343,16 @@ def CrossmatchPanel(key: str) -> ValueElement:
     result = sl.lab.use_task(update_crossmatch,
                              dependencies=[df, crossmatch, cmtype])
     with rv.ExpansionPanel() as main:
-        rv.ExpansionPanelHeader(children=[
+        rv.ExpansionPanelTitle(children=[
             rv.Col(
-                cols=1,
+                class_="pa-0",
                 children=[
                     "Crossmatch",
                     sl.ProgressLinear(result.pending),
                 ],
             )
         ])
-        with rv.ExpansionPanelContent():
+        with rv.ExpansionPanelText():
             SingleAutocomplete(
                 label="ID Type",
                 value=cmtype,
@@ -374,11 +374,11 @@ def PivotTablePanel() -> ValueElement:
     """Holds solara PivotTable in expansion panel. Deprecated (maybe implement again in future)"""
     df = State.df.value
     with rv.ExpansionPanel() as main:
-        with rv.ExpansionPanelHeader():
+        with rv.ExpansionPanelTitle():
             rv.Icon(children=["mdi-table-plus"])
             with rv.CardTitle(children=["Pivot Table"]):
                 pass
-        with rv.ExpansionPanelContent():
+        with rv.ExpansionPanelText():
             if not isinstance(df, dict):
                 # BUG: says the df is a dictionary when it isnt, no idea why this occurs
                 # NOTE: the fix below fixes it, but is weird

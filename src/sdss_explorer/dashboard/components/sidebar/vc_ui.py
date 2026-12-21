@@ -98,8 +98,8 @@ def VirtualColumnsPanel():
         active.set(False)
 
     with rv.ExpansionPanel() as main:
-        rv.ExpansionPanelHeader(children=["Virtual Calculations"])
-        with rv.ExpansionPanelContent():
+        rv.ExpansionPanelTitle(children=["Virtual Calculations"])
+        with rv.ExpansionPanelText():
             VirtualColumnList()
             with sl.Tooltip("Create custom columns based on the dataset"):
                 sl.Button(
