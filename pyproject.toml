@@ -4,30 +4,38 @@ authors = [
     {name = "Riley Thai", email = "rtha0022@student.monash.edu"},
 ]
 license = {file = "LICENSE"}
-classifiers = ["Intended Audience :: Developers",  "Programming Language :: Python :: 3.10"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dynamic = ["version", "description"]
 dependencies = [
-    "solara>=1.57.6",
+    "solara>=1.69.1",
     "bokeh>=3.8.2",
     "colorcet>=3.1.0",
     "jupyter-bokeh>=4.1.0",
-    "vaex-core >=4.19.0",
-    "vaex-hdf5",
+    "vaex-core>=4.20.0,<5",
+    "vaex-hdf5>=0.15.0,<1",
     "diskcache>=5.6.3",
     "numpy>=2.0",
     # dependency force because its being annoying
     "xarray",
     "dotenv",
     "gunicorn>=20.1.0",
-    "fastapi",
+    "fastapi>=0.168.4",
+    "starlette>=1.11.2",
     "pydantic-settings>=2.8.0",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 readme = "README.md"
 
 [project.optional-dependencies]
 dev = [
     "pytest>=9.0.3",
+    "httpx2",
     "pynvim",
 ]
 docs = [

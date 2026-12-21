@@ -1,6 +1,6 @@
 # Explorer
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
-![Versions](https://img.shields.io/badge/python-3.10-blue)
+![Versions](https://img.shields.io/badge/python-3.12_|_3.13_|_3.14_|_3.15-blue)
 
 The SDSS Parameter Explorer is a custom data visualization application developed for SDSS-V's Data Release 19, built using `FastAPI`, `solara`, `bokeh` and `vaex`. It is designed to specifically interface with custom SDSS datafiles, providing filtered access, statistics, and visualization to the parameter data products from SDSS-V.
 
@@ -41,7 +41,7 @@ Otherwise, install like any other package:
 ```bash
 git clone https://www.github.com/sdss/explorer.git ./sdss-explorer
 cd sdss-explorer
-python -m .venv venv # ensure you're using python 3.10
+python -m .venv venv # ensure you're using python 3.12+ (3.15 recommended)
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .

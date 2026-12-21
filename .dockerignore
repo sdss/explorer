@@ -9,9 +9,11 @@ scratch/*
 **/scratch/**
 logs/*
 **/logs/**
+site/*
+dist/*
 
 # Ignore any venvs
-.venv
+.venv*
 
 # Ignore tests directory
 **/tests/*

@@ -2,38 +2,33 @@
 # downloading of data subsets from the dashboard UI.
 
 # start with python dependencies
-FROM python:3.12-slim AS dep-stage
+FROM python:3.15-slim AS dep-stage
+
+# uv binary from the official image (no pip install needed)
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 # UV settings
 # Enable bytecode compilation, copy from cache instal of links b/c mounted, dont download python
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
 ENV UV_PYTHON_DOWNLOADS=0
+ENV UV_PROJECT_ENVIRONMENT=/app/venv
 ENV VIRTUAL_ENV=/app/venv
 
-# setrup app dir
+# setup app dir
 WORKDIR /app
 
-# project files
-COPY ./pyproject.toml ./uv.lock ./
-
 # install system requirements
+# build-essential, pkg-config, libhdf5-dev: h5py has no cp315 wheels yet, so it builds from source
 RUN apt-get update && \
     apt-get upgrade -y && \
-    apt-get install -y postgresql-client git gh lmod procps cron rsync vim \
-        build-essential \
-        # these are for h5py in sdss_explorer
-        curl libhdf5-dev pkg-config \
-        # these are for vaex
-        gcc g++ libboost-all-dev \
-        libffi-dev python3-dev libxml2-dev libxslt-dev \
-        libpq-dev zlib1g-dev \
+    apt-get install -y --no-install-recommends \
+        postgresql-client git gh lmod procps cron rsync vim curl \
+        build-essential pkg-config libhdf5-dev \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Installing uv and then project dependencies
-RUN pip install uv
-RUN uv venv /app/venv # make venv
+# install project dependencies
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
@@ -57,7 +52,6 @@ FROM dev-stage AS build-stage
 ENV PATH="/app/venv/bin:$PATH"
 
 # Create dir for socket and logs
-# NOTE: i stole this from valis Dockerfile, don't know if necessary
 RUN mkdir -p /app/webapp
 
 # module setup
