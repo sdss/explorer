@@ -2693,7 +2693,7 @@ requires-dist = [
     { name = "gunicorn", specifier = ">=20.1.0" },
     { name = "httpx2", marker = "extra == 'dev'" },
     { name = "ipyvuetify", specifier = ">=3.1" },
-    { name = "jupyter-bokeh", specifier = ">=4.0.5" },
+    { name = "jupyter-bokeh", specifier = ">=4.1.0" },
     { name = "mkdocs", marker = "extra == 'docs'" },
     { name = "mkdocs-gen-files", marker = "extra == 'docs'" },
     { name = "mkdocs-literate-nav", marker = "extra == 'docs'" },
