@@ -31,7 +31,7 @@ from bokeh.models.mappers import (
 from bokeh.models.formatters import (
     CustomJSTickFormatter, )
 from bokeh.models import CustomJS, ColorBar, FixedTicker
-from bokeh.models.ui import ActionItem, Menu as BokehMenu
+from bokeh.models.ui import MenuItem, Menu as BokehMenu
 from bokeh.models.axes import LinearAxis
 from bokeh.model import Model
 
@@ -126,8 +126,8 @@ def generate_plot(range_padding: float = 0.1):
     )
     name = "menu-propogate"
     items = [
-        ActionItem(label="Clear selection", disabled=True, name="menu-clear"),
-        ActionItem(
+        MenuItem(label="Clear selection", disabled=True, name="menu-clear"),
+        MenuItem(
             label="Reset plot",
             name="reset-view",
             action=CustomJS(args=dict(p=p), code="""p.reset.emit()"""),
